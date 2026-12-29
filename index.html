@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Amiche per sempre ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: #fff;
+            text-align: center;
+        }
+
+        /* Cuori fluttuanti di sfondo */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+        }
+
+        /* Contenitore principale */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 92%;
+            max-width: 720px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(180, 30, 100, 0.4);
+            margin-bottom: 12px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            background: #000;
+        }
+
+        video {
+            width: 100%;
+            max-height: 70vh;
+            display: block;
+            border-radius: 18px;
+        }
+
+        .subtitle {
+            margin-top: 12px;
+            font-size: 0.95rem;
+            color: #fff;
+            text-shadow: 1px 1px 4px rgba(180, 30, 100, 0.4);
+        }
+
+        /* Overlay di fallback se il browser blocca l'audio automatico */
+        #start-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            z-index: 999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 20px;
+        }
+
+        #start-overlay h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .play-btn {
+            background: #fff;
+            color: #e91e63;
+            border: none;
+            padding: 16px 36px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts" id="hearts-container"></div>
+
+    <!-- Overlay nel caso il browser blocchi l'autoplay con audio -->
+    <div id="start-overlay" onclick="avviaVideo()">
+        <h2>Amiche per sempre ❤️</h2>
+        <button class="play-btn">▶ Tocca per avviare</button>
+    </div>
+
+    <div class="container">
+        <h1>Amiche per sempre ✨</h1>
+        <div class="video-wrapper">
+            <video id="myVideo" src="video2.mp4" autoplay playsinline controls></video>
+        </div>
+        <p class="subtitle">Alcuni legami non cambiano mai 💖</p>
+    </div>
+
+    <script>
+        const video = document.getElementById('myVideo');
+        const overlay = document.getElementById('start-overlay');
+
+        // Prova a far partire subito il video con l'audio attivo
+        window.addEventListener('DOMContentLoaded', () => {
+            video.muted = false;
+            video.volume = 1.0;
+
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    // Il browser ha bloccato l'autoplay con audio: mostra il pulsante
+                    overlay.style.display = 'flex';
+                });
+            }
+        });
+
+        function avviaVideo() {
+            overlay.style.display = 'none';
+            video.muted = false;
+            video.volume = 1.0;
+            video.play();
+        }
+
+        // Genera cuori animati sullo sfondo
+        const heartsContainer = document.getElementById('hearts-container');
+        const emojis = ['❤️', '💖', '✨', '💕', '🌸'];
+
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 14 + 16) + 'px';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }, 450);
+    </script>
+
+</body>
+</html>
